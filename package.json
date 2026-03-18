@@ -1,0 +1,11 @@
+{
+  "name": "nexwear",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Workspace scripts for Nexwear Retail POS + Admin Dashboard",
+  "scripts": {
+    "seed": "npm --prefix server run seed",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev"
+  }
+}

@@ -1,0 +1,399 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-bg: #f3f6fb;
+  --app-surface: #ffffff;
+  --app-surface-muted: #eef2f7;
+  --app-header: rgba(255, 255, 255, 0.92);
+  --app-sidebar: #ffffff;
+  --border-strong: #d9e2ec;
+  --border-soft: rgba(148, 163, 184, 0.3);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+  --accent-bg: #0f172a;
+  --accent-hover: #1e293b;
+  --accent-active: #334155;
+  --accent-text: #f8fafc;
+  --danger-bg: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-text: #ffffff;
+  --success-bg: #0f172a;
+  --success-hover: #1e293b;
+  --success-text: #f8fafc;
+  --ghost-bg: rgba(15, 23, 42, 0.05);
+  --ghost-hover: rgba(15, 23, 42, 0.08);
+  --icon-surface: rgba(15, 23, 42, 0.08);
+  --icon-border: rgba(148, 163, 184, 0.25);
+  --selection-bg: rgba(15, 23, 42, 0.14);
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: #94a3b8;
+  --scroll-thumb-hover: #64748b;
+  --chart-grid: #d9e2ec;
+  --chart-axis: #64748b;
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 18px 50px rgba(15, 23, 42, 0.18);
+  --overlay: rgba(15, 23, 42, 0.38);
+}
+
+html.dark {
+  --app-bg: #000000;
+  --app-surface: #000000;
+  --app-surface-muted: #000000;
+  --app-header: rgba(18, 18, 18, 0.95);
+  --app-sidebar: #000000;
+  --border-strong: #2b2b2b;
+  --border-soft: rgba(75, 85, 99, 0.42);
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #6b7280;
+  --text-inverse: #111827;
+  --accent-bg: #f8fafc;
+  --accent-hover: #e5e7eb;
+  --accent-active: #d1d5db;
+  --accent-text: #111827;
+  --danger-bg: #000000;
+  --danger-hover: #6b7280;
+  --danger-text: #ffffff;
+  --success-bg: #f8fafc;
+  --success-hover: #e5e7eb;
+  --success-text: #111827;
+  --ghost-bg: rgba(255, 255, 255, 0.06);
+  --ghost-hover: rgba(255, 255, 255, 0.1);
+  --icon-surface: rgba(255, 255, 255, 0.1);
+  --icon-border: rgba(255, 255, 255, 0.08);
+  --selection-bg: rgba(255, 255, 255, 0.2);
+  --scroll-track: #121212;
+  --scroll-thumb: #4b5563;
+  --scroll-thumb-hover: #6b7280;
+  --chart-grid: #2f3642;
+  --chart-axis: #9ca3af;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* ─── Global Base Styles ───────────────────────────────────────────── */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--text-primary);
+  }
+
+  select option {
+    background-color: var(--app-surface-muted);
+    color: var(--text-primary);
+  }
+}
+
+/* ─── Reusable Component Classes ───────────────────────────────────── */
+@layer components {
+  .theme-shell {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+  }
+
+  .theme-sidebar {
+    background-color: var(--app-sidebar);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .theme-header {
+    background-color: var(--app-header);
+    border-color: var(--border-strong);
+  }
+
+  .theme-divider {
+    border-color: var(--border-strong);
+  }
+
+  .theme-text-primary {
+    color: var(--text-primary);
+  }
+
+  .theme-text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .theme-text-muted {
+    color: var(--text-muted);
+  }
+
+  .theme-brand-mark {
+    background-color: var(--accent-bg);
+    color: var(--accent-text);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  .theme-brand-shell {
+    background-color: color-mix(in srgb, var(--app-surface-muted) 72%, transparent);
+    border-color: var(--border-strong);
+  }
+
+  .theme-brand-subtitle {
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  html.dark .theme-brand-mark {
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08);
+  }
+
+  .theme-nav-link {
+    color: var(--text-secondary);
+  }
+
+  .theme-nav-link:hover {
+    background-color: var(--ghost-bg);
+    color: var(--text-primary);
+  }
+
+  .theme-nav-link-active {
+    background-color: var(--accent-bg);
+    border-color: var(--accent-bg);
+    color: var(--accent-text);
+  }
+
+  .theme-toggle {
+    background-color: var(--app-surface-muted);
+    border-color: var(--border-strong);
+    color: var(--text-secondary);
+  }
+
+  .theme-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+  }
+
+  .theme-avatar {
+    background-color: black;
+    border-color: white;
+    color: var(--text-primary);
+  }
+
+  .theme-icon-button {
+    color: var(--text-secondary);
+  }
+
+  .theme-icon-button:hover {
+    color: var(--text-primary);
+    background-color: var(--ghost-bg);
+  }
+
+  .theme-surface-muted {
+    background-color: var(--app-surface-muted);
+    border-color: var(--border-strong);
+  }
+
+  .theme-surface {
+    background-color: var(--app-surface);
+    border-color: var(--border-strong);
+  }
+
+  .theme-surface-hover:hover {
+    background-color: var(--ghost-bg);
+  }
+
+  .theme-row {
+    border-color: var(--border-soft);
+  }
+
+  .theme-row:hover {
+    background-color: var(--ghost-bg);
+  }
+
+  .theme-overlay {
+    background-color: var(--overlay);
+  }
+
+  .theme-modal-surface {
+    background-color: var(--app-surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .theme-spinner {
+    border-color: var(--border-strong);
+    border-top-color: var(--text-primary);
+  }
+
+  .theme-counter-button {
+    background-color: var(--ghost-bg);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .theme-counter-button:hover {
+    background-color: var(--app-surface-muted);
+  }
+
+  .btn-primary {
+    @apply font-medium px-4 py-2 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: var(--accent-bg);
+    color: var(--accent-text);
+    box-shadow: 0 0 0 1px var(--border-soft);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+
+  .btn-primary:active {
+    background-color: var(--accent-active);
+  }
+
+  .btn-secondary {
+    @apply font-medium px-4 py-2 rounded-xl border transition-all duration-200 disabled:opacity-50;
+    background-color: var(--app-surface-muted);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--ghost-bg);
+  }
+
+  .btn-secondary:active {
+    background-color: var(--ghost-hover);
+  }
+
+  .btn-danger {
+    @apply font-medium px-4 py-2 rounded-xl transition-all duration-200 disabled:opacity-50;
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+  }
+
+  .btn-danger:hover {
+    background-color: var(--danger-hover);
+  }
+
+  .btn-success {
+    @apply font-medium px-4 py-2 rounded-xl transition-all duration-200 disabled:opacity-50;
+    background-color: var(--success-bg);
+    color: var(--success-text);
+  }
+
+  .btn-success:hover {
+    background-color: var(--success-hover);
+  }
+
+  .input-field {
+    @apply w-full border rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 placeholder-gray-500 transition;
+    background-color: var(--app-surface-muted);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input-field:focus {
+    border-color: var(--text-muted);
+    --tw-ring-color: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  }
+
+  .card {
+    @apply rounded-2xl border transition-all duration-300;
+    background-color: var(--app-surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card:hover {
+    border-color: color-mix(in srgb, var(--text-muted) 70%, var(--border-strong));
+  }
+
+  .badge-green {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+    background-color: color-mix(in srgb, #16a34a 16%, transparent);
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, #16a34a 28%, transparent);
+  }
+
+  .badge-yellow {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+    background-color: color-mix(in srgb, #d97706 14%, transparent);
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, #d97706 18%, transparent);
+  }
+
+  .badge-red {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+    background-color: color-mix(in srgb, #b91c1c 14%, transparent);
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, #b91c1c 20%, transparent);
+  }
+
+  .badge-blue {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+    background-color: color-mix(in srgb, #2563eb 14%, transparent);
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, #2563eb 18%, transparent);
+  }
+
+  .badge-gray {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+    background-color: var(--ghost-bg);
+    color: var(--text-secondary);
+    border-color: var(--border-strong);
+  }
+}
+
+/* ─── Print Styles ─────────────────────────────────────────────────── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* ─── Scrollbar Styling ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
